@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-ink: #0f1626;
+  --color-muted: #465064;
+  --color-line: #d8dde6;
+  --color-accent: #2340d4;
+  --color-accent-ink: #1a2f9e;
+  --color-night: #0c1220;
+  --color-night-2: #151d30;
+  --color-night-line: #27314a;
+  --color-night-muted: #a9b3c7;
+  --color-mask-wall: #4cc9ff;
+  --color-mask-fire: #ff5c8a;
+  --color-mask-floor: #ffc94d;
+
+  --font-display: var(--nf-display), "Times New Roman", serif;
+  --font-sans: var(--nf-sans), system-ui, sans-serif;
+  --font-mono: var(--nf-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-night :focus-visible {
+  outline-color: var(--color-mask-wall);
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+/* ---------- Hero visualizer: one orchestrated load animation ---------- */
+
+.viz {
+  --t: 1;
+}
+
+.viz .viz-after {
+  opacity: 1;
+  animation: viz-fade-in 0.7s ease-out 2.5s both;
+}
+
+.viz[data-view="before"] .viz-after {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.25s ease;
+}
+
+.viz[data-view="after"].viz-touched .viz-after {
+  animation: none;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.viz .mask-line {
+  fill: none;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.9;
+  animation: viz-draw 1.1s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+.viz .mask-fill {
+  opacity: 0.12;
+  animation: viz-fill 2.7s ease both;
+}
+
+.viz .mask-fill--fireplace {
+  opacity: 0;
+  animation-name: viz-fill-fire;
+}
+
+.viz[data-view="before"] .mask-fill--fireplace {
+  opacity: 0.12;
+  animation: none;
+}
+
+.viz .viz-label {
+  opacity: 1;
+  animation: viz-pop 0.4s ease-out both;
+}
+
+.viz .viz-chip {
+  opacity: 1;
+  animation: viz-pop 0.4s ease-out 2.9s both;
+}
+
+.viz[data-view="before"] .viz-chip {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes viz-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes viz-fill {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  50%,
+  80% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes viz-fill-fire {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  50%,
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes viz-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes viz-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viz *,
+  .viz {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Diagrams: pick layout by width */
+.diagram-wide {
+  display: none;
+}
+@media (min-width: 640px) {
+  .diagram-wide {
+    display: block;
+  }
+  .diagram-tall {
+    display: none;
+  }
 }
