@@ -65,7 +65,7 @@ export function Home({ lang }: { lang: Lang }) {
     worksFor: { "@type": "Organization", name: person.employer.name, url: person.employer.url },
     sameAs: [person.linkedin, person.github],
     knowsLanguage: ["en", "pt-BR"],
-    knowsAbout: ["Large language models", "Retrieval-augmented generation", "pgvector", "Computer vision", "Voice agents", "TypeScript", "Python", "PHP", "Node.js", "PostgreSQL"],
+    knowsAbout: ["Large language models", "Retrieval-augmented generation", "pgvector", "Computer vision", "Voice agents", "TypeScript", "Python", "PHP", "Node.js", "PostgreSQL", "Next.js", "Microservices", "AWS", "Docker", "RabbitMQ", "Legacy modernization", "Multi-tenant SaaS", "API integrations"],
   };
 
   return (
@@ -270,11 +270,19 @@ export function Home({ lang }: { lang: Lang }) {
                       )}
                     </h3>
                     <p className="mt-1 text-sm text-muted">{r.place}</p>
+                    <p className="mt-3 text-muted">{r.about}</p>
                     <ul className="mt-4 list-disc space-y-1.5 pl-5 text-ink marker:text-line">
                       {r.points.map((pt) => (
                         <li key={pt}>{pt}</li>
                       ))}
                     </ul>
+                    {r.skills.length > 0 && (
+                      <ul aria-label={t.work.labels.stack} className="mt-4 flex flex-wrap gap-1.5">
+                        {r.skills.map((s) => (
+                          <li key={s} className="rounded border border-line px-2 py-0.5 font-mono text-xs text-muted">{s}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </li>
               ))}
@@ -293,6 +301,10 @@ export function Home({ lang }: { lang: Lang }) {
                   <dd className="prose-measure mt-2 leading-relaxed text-muted">{stackGroups[k]}</dd>
                 </div>
               ))}
+              <div>
+                <dt className="text-lg font-semibold">{t.stack.practices.label}</dt>
+                <dd className="prose-measure mt-2 leading-relaxed text-muted">{t.stack.practices.value}</dd>
+              </div>
             </dl>
           </div>
         </section>
