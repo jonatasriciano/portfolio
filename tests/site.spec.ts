@@ -84,7 +84,9 @@ test("all links resolve", async ({ page, request }) => {
       const res = await request.get(href, { maxRedirects: 5, failOnStatusCode: false, timeout: 30_000 });
       // LinkedIn answers bots with 999 and some client sites rate-limit (429):
       // the server answered, so the link is alive.
-      const ok = res.status() < 400 || res.status() === 429 || (url.hostname.endsWith("linkedin.com") && res.status() === 999);
+      // Cloudflare bot challenges answer 403 from a live server.
+      const cf = res.status() === 403 && (res.headers()["server"] ?? "").includes("cloudflare");
+      const ok = res.status() < 400 || res.status() === 429 || cf || (url.hostname.endsWith("linkedin.com") && res.status() === 999);
       expect(ok, `${href} -> ${res.status()}`).toBe(true);
     }
   }
