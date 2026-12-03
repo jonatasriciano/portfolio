@@ -5,7 +5,7 @@ export const en = {
   meta: {
     title: "Jonatas Silveira · Senior Software Engineer, AI Engineering",
     description:
-      "Senior Software Engineer in Calgary. 20+ years in backend systems, now building LLM, RAG, computer vision and voice-agent features that run in production on 12+ websites.",
+      "Senior Software Engineer in Calgary. 20+ years and thousands of websites shipped. Now building LLM, RAG, computer vision and voice-agent features that run in production.",
     ogAlt: "Jonatas Silveira, Senior Software Engineer focused on AI engineering",
     ogLocale: "en_CA",
   },
@@ -24,7 +24,7 @@ export const en = {
   hero: {
     role: "Senior Software Engineer · AI Engineering · Integrations",
     headline: "I build AI products that run in production.",
-    lede: "20+ years in backend systems. Today I ship LLM, retrieval, vision and voice features on a multi-tenant platform I architected, which runs 12+ live websites.",
+    lede: "20+ years in software and thousands of websites shipped, mostly backend. Today I build LLM, retrieval, vision and voice features on a multi-tenant platform I architected.",
     location: "Calgary, Alberta. Open to roles in Calgary or remote across Canada.",
     email: "Email",
     linkedin: "LinkedIn",
@@ -44,8 +44,8 @@ export const en = {
   proof: {
     label: "Key facts",
     items: [
-      { value: "20+ years", text: "building software, mostly backend" },
-      { value: "12+ sites", text: "in production on a platform I architected" },
+      { value: "20+ years", text: "in software, mostly backend" },
+      { value: "1,000s", text: "of websites shipped over my career" },
       { value: "hit@5 100%", text: "and MRR 0.96 in offline eval of my RAG search" },
       { value: "~0.15 s", text: "product swap in the AI room visualizer" },
     ],
@@ -152,7 +152,7 @@ export const en = {
   clients: {
     title: "Shipped for clients",
     intro:
-      "Live sites I built on the platform. Each one runs on the same multi-tenant core.",
+      "A few recent live sites, all built on my multi-tenant platform.",
     visit: "Visit",
     opensNew: "opens in a new tab",
     desktopAlt: "Desktop screenshot of",

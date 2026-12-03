@@ -17,8 +17,8 @@ async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   for (const [lang, d, route, proof] of [
-    ["en", en, "/", ["20+ years", "12+ production sites", "RAG hit@5 100%", "~0.15 s swap"]],
-    ["pt", pt, "/pt", ["20+ anos", "12+ sites em produção", "RAG hit@5 100%", "troca em ~0,15 s"]],
+    ["en", en, "/", ["20+ years", "1,000s of websites", "RAG hit@5 100%", "~0.15 s swap"]],
+    ["pt", pt, "/pt", ["20+ anos", "milhares de sites", "RAG hit@5 100%", "troca em ~0,15 s"]],
   ] as const) {
     await page.goto(base + route, { waitUntil: "networkidle" });
     await page.evaluate(
