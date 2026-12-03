@@ -5,7 +5,7 @@ export const en = {
   meta: {
     title: "Jonatas Silveira · Senior Software Engineer, AI Engineering",
     description:
-      "Senior Software Engineer in Calgary. 19+ years in backend systems, now building LLM, RAG, computer vision and voice-agent features that run in production on 12+ websites.",
+      "Senior Software Engineer in Calgary. 20+ years in backend systems, now building LLM, RAG, computer vision and voice-agent features that run in production on 12+ websites.",
     ogAlt: "Jonatas Silveira, Senior Software Engineer focused on AI engineering",
     ogLocale: "en_CA",
   },
@@ -24,7 +24,7 @@ export const en = {
   hero: {
     role: "Senior Software Engineer · AI Engineering · Integrations",
     headline: "I build AI products that run in production.",
-    lede: "19+ years in backend systems. Today I ship LLM, retrieval, vision and voice features on a multi-tenant platform I architected, which runs 12+ live websites.",
+    lede: "20+ years in backend systems. Today I ship LLM, retrieval, vision and voice features on a multi-tenant platform I architected, which runs 12+ live websites.",
     location: "Calgary, Alberta. Open to roles in Calgary or remote across Canada.",
     email: "Email",
     linkedin: "LinkedIn",
@@ -44,7 +44,7 @@ export const en = {
   proof: {
     label: "Key facts",
     items: [
-      { value: "19+ years", text: "building software, mostly backend" },
+      { value: "20+ years", text: "building software, mostly backend" },
       { value: "12+ sites", text: "in production on a platform I architected" },
       { value: "hit@5 100%", text: "and MRR 0.96 in offline eval of my RAG search" },
       { value: "~0.15 s", text: "product swap in the AI room visualizer" },

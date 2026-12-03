@@ -20,6 +20,13 @@ function save(lang: string) {
   }
 }
 
+function currentHash(els: HTMLElement[]) {
+  const y = window.innerHeight * 0.35;
+  let id = "";
+  for (const el of els) if (el.getBoundingClientRect().top <= y) id = el.id;
+  return id ? `#${id}` : "";
+}
+
 export function LangSwitch({ current, label, switchTo }: Props) {
   const [hash, setHash] = useState("");
 
@@ -44,12 +51,7 @@ export function LangSwitch({ current, label, switchTo }: Props) {
     const els = SECTIONS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null,
     );
-    const update = () => {
-      const y = window.innerHeight * 0.35;
-      let id = "";
-      for (const el of els) if (el.getBoundingClientRect().top <= y) id = el.id;
-      setHash(id ? `#${id}` : "");
-    };
+    const update = () => setHash(currentHash(els));
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("hashchange", update);
@@ -69,7 +71,12 @@ export function LangSwitch({ current, label, switchTo }: Props) {
         lang={hrefLang}
         title={title}
         aria-current={active ? "true" : undefined}
-        onClick={() => save(lang)}
+        onClick={(e) => {
+          save(lang);
+          // Re-read the section at click time (smooth scroll may still be moving).
+          const els = SECTIONS.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+          e.currentTarget.href = base + currentHash(els);
+        }}
         className={
           "rounded px-2 py-1 font-mono text-xs tracking-wide transition-colors " +
           (active

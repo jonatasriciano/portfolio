@@ -11,7 +11,7 @@ export const alternates = {
 export function buildMetadata(lang: Lang): Metadata {
   const d = dicts[lang].meta;
   const url = lang === "en" ? `${SITE_URL}/` : `${SITE_URL}${paths.pt}`;
-  const og = lang === "en" ? "/og-en.png" : "/og-pt.png";
+  const og = lang === "en" ? "/og-en.jpg" : "/og-pt.jpg";
   return {
     metadataBase: new URL(SITE_URL),
     title: d.title,

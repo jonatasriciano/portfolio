@@ -7,7 +7,7 @@ export const pt: Dict = {
   meta: {
     title: "Jonatas Silveira · Engenheiro de Software Sênior, Engenharia de IA",
     description:
-      "Engenheiro de Software Sênior em Calgary. Mais de 19 anos em back-end e, hoje, recursos de LLM, RAG, visão computacional e agentes de voz rodando em produção em mais de 12 sites.",
+      "Engenheiro de Software Sênior em Calgary. Mais de 20 anos em back-end e, hoje, recursos de LLM, RAG, visão computacional e agentes de voz rodando em produção em mais de 12 sites.",
     ogAlt: "Jonatas Silveira, Engenheiro de Software Sênior com foco em engenharia de IA",
     ogLocale: "pt_BR",
   },
@@ -26,7 +26,7 @@ export const pt: Dict = {
   hero: {
     role: "Engenheiro de Software Sênior · Engenharia de IA · Integrações",
     headline: "Eu crio produtos de IA que rodam em produção.",
-    lede: "Mais de 19 anos em sistemas back-end. Hoje entrego recursos de LLM, busca, visão computacional e voz numa plataforma multi-tenant que eu projetei e que sustenta mais de 12 sites no ar.",
+    lede: "Mais de 20 anos em sistemas back-end. Hoje entrego recursos de LLM, busca, visão computacional e voz numa plataforma multi-tenant que eu projetei e que sustenta mais de 12 sites no ar.",
     location: "Calgary, Alberta. Aberto a vagas em Calgary ou remotas no Canadá.",
     email: "E-mail",
     linkedin: "LinkedIn",
@@ -46,7 +46,7 @@ export const pt: Dict = {
   proof: {
     label: "Números principais",
     items: [
-      { value: "19+ anos", text: "desenvolvendo software, quase sempre back-end" },
+      { value: "20+ anos", text: "desenvolvendo software, quase sempre back-end" },
       { value: "12+ sites", text: "em produção numa plataforma que eu projetei" },
       { value: "hit@5 100%", text: "e MRR 0,96 na avaliação offline da minha busca RAG" },
       { value: "~0,15 s", text: "para trocar o produto no visualizador com IA" },
