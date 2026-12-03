@@ -37,7 +37,7 @@ function StackList({ items, label }: { items: readonly string[]; label: string }
 function Avatar({ name }: { name: string }) {
   if (hasHeadshot()) {
     return (
-      <img src="/me.jpg" alt={name} width={56} height={56} className="h-14 w-14 rounded-full object-cover ring-2 ring-night-line" />
+      <img src="/me.jpg" alt={name} width={72} height={72} className="h-14 w-14 shrink-0 rounded-full sm:h-[72px] sm:w-[72px] object-cover ring-2 ring-night-line" />
     );
   }
   return (
