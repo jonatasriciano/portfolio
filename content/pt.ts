@@ -19,6 +19,7 @@ export const pt: Dict = {
     stack: "Stack",
     contact: "Contato",
     emailMe: "Me mande um e-mail",
+    emailShort: "E-mail",
     language: "Idioma",
     switchTo: "View in English",
   },

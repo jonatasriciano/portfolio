@@ -92,22 +92,18 @@ export function VizDiagram({ t, swapTime }: { t: Dict["work"]["visualizer"]["dia
     { title: t.render, sub: t.scale },
     { title: t.swap, sub: swapTime, tone: "accent" as const },
   ];
-  const w = 124;
-  const gap = 15;
+  const widths = [124, 214, 160, 148, 92];
+  const gap = 18;
+  const xs = widths.map((_, i) => 2 + widths.slice(0, i).reduce((a, b) => a + b + gap, 0));
   return (
     <div>
-      <Frame id="viz-w" title={t.title} desc={t.desc} viewBox="0 0 680 92" className="diagram-wide">
-        {nodes.map((n, i) => {
-          const x = 2 + i * (w + gap);
-          const width = i === 1 ? w + 14 : w;
-          const shift = i > 1 ? 14 : 0;
-          return (
-            <g key={i}>
-              <Box x={x + shift} y={17} w={i === 4 ? w - 14 : width} h={58} title={n.title} sub={n.sub} tone={n.tone} />
-              {i < nodes.length - 1 && <Arrow m="viz-w" d={`M${x + shift + width},46 L${x + shift + width + gap - 2},46`} />}
-            </g>
-          );
-        })}
+      <Frame id="viz-w" title={t.title} desc={t.desc} viewBox="0 0 812 92" className="diagram-wide">
+        {nodes.map((n, i) => (
+          <g key={i}>
+            <Box x={xs[i]} y={17} w={widths[i]} h={58} title={n.title} sub={n.sub} tone={n.tone} />
+            {i < nodes.length - 1 && <Arrow m="viz-w" d={`M${xs[i] + widths[i]},46 L${xs[i + 1] - 2},46`} />}
+          </g>
+        ))}
       </Frame>
       <Frame id="viz-t" title={t.title} desc={t.desc} viewBox="0 0 320 380" className="diagram-tall">
         {nodes.map((n, i) => (

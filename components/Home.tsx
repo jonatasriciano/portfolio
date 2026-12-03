@@ -78,7 +78,7 @@ export function Home({ lang }: { lang: Lang }) {
       {/* Header */}
       <header className="on-night sticky top-0 z-50 border-b border-night-line bg-night/95 text-white backdrop-blur">
         <div className={`${wrap} flex h-16 items-center justify-between gap-4`}>
-          <a href="#top" className="font-display text-xl whitespace-nowrap sm:text-2xl">
+          <a href="#top" className="font-display text-[1.35rem] whitespace-nowrap sm:text-2xl">
             Jonatas Silveira
           </a>
           <nav aria-label={t.nav.primary} className="hidden md:block">
@@ -95,7 +95,8 @@ export function Home({ lang }: { lang: Lang }) {
           <div className="flex items-center gap-2 sm:gap-3">
             <LangSwitch current={lang} label={t.nav.language} switchTo={t.nav.switchTo} />
             <a href={mail} className="inline-flex min-h-10 items-center rounded-md bg-mask-wall px-3 text-sm font-semibold whitespace-nowrap text-night transition-colors hover:bg-white sm:px-4">
-              {t.nav.emailMe}
+              <span className="sm:hidden">{t.nav.emailShort}</span>
+              <span className="hidden sm:inline">{t.nav.emailMe}</span>
             </a>
           </div>
         </div>
@@ -104,22 +105,22 @@ export function Home({ lang }: { lang: Lang }) {
       <main id="main">
         {/* Hero */}
         <section id="top" className="on-night bg-night text-white">
-          <div className={`${wrap} grid items-center gap-12 pt-10 pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-16 lg:pb-24`}>
+          <div className={`${wrap} grid items-center gap-10 pt-8 pb-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-16 lg:pb-24`}>
             <div>
               <div className="flex items-center gap-4">
                 <Avatar name={person.name} />
                 <p className="font-mono text-[13px] leading-snug text-night-muted">{t.hero.role}</p>
               </div>
-              <h1 className="mt-8 font-display text-6xl leading-[0.95] sm:text-7xl lg:text-8xl">{person.name}</h1>
-              <p className="mt-5 max-w-[22ch] text-2xl leading-snug font-medium sm:text-3xl">{t.hero.headline}</p>
-              <p className="prose-measure mt-5 text-lg leading-relaxed text-night-muted">{t.hero.lede}</p>
+              <h1 className="mt-6 font-display text-[3.4rem] leading-[0.95] sm:mt-8 sm:text-7xl lg:text-8xl">{person.name}</h1>
+              <p className="mt-4 max-w-[22ch] text-[1.6rem] leading-snug font-medium sm:mt-5 sm:text-3xl">{t.hero.headline}</p>
+              <p className="prose-measure mt-4 leading-relaxed text-night-muted sm:mt-5 sm:text-lg">{t.hero.lede}</p>
               <p className="mt-4 flex items-start gap-2 text-sm text-night-muted">
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0 text-mask-wall">
                   <path fill="currentColor" d="M8 1a5 5 0 0 0-5 5c0 3.6 5 9 5 9s5-5.4 5-9a5 5 0 0 0-5-5Zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z" />
                 </svg>
                 {t.hero.location}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <a href={mail} className="inline-flex min-h-12 items-center rounded-md bg-mask-wall px-5 font-semibold text-night transition-colors hover:bg-white">
                   {t.hero.email}
                 </a>

@@ -17,6 +17,7 @@ export const en = {
     stack: "Stack",
     contact: "Contact",
     emailMe: "Email me",
+    emailShort: "Email",
     language: "Language",
     switchTo: "Ver em português",
   },
